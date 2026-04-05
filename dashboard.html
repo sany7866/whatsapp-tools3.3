@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - Student Helper Tool</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+  <h2 class="logo">Student Helper Tool</h2>
+  <div id="nav-links">
+    <button onclick="logout()">Logout</button>
+  </div>
+</nav>
+
+<!-- ================= DASHBOARD ================= -->
+<section class="dashboard">
+  <h1 id="welcomeMsg">Welcome</h1>
+  <p>Choose a tool below:</p>
+
+  <div class="tools">
+    <button data-tool="algebra" onclick="openTool('algebra.html')">Algebra</button>
+    <button data-tool="arithmetic" onclick="openTool('arithmetic.html')">Arithmetic</button>
+    <button data-tool="geometry" onclick="openTool('geometry.html')">Geometry</button>
+    <button data-tool="trigonometry" onclick="openTool('trigonometry.html')">Trigonometry</button>
+    <button data-tool="calculus" onclick="openTool('calculus.html')">Calculus</button>
+    <button data-tool="statistics" onclick="openTool('statistics.html')">Statistics</button>
+    <button data-tool="percentage" onclick="openTool('percentage.html')">Percentage</button>
+  </div>
+
+  <button id="upgradeBtn" onclick="upgradePro()">Upgrade to Pro 🚀</button>
+</section>
+
+<script src="js/auth.js"></script>
+<script src="js/toolsControl.js"></script>
+
+<script>
+// =====================
+// OPEN TOOL
+// =====================
+function openTool(url) {
+  window.location.href = url;
+}
+
+// =====================
+// LOGOUT
+// =====================
+function logout() {
+  localStorage.removeItem('user');
+  window.location.href = 'login.html';
+}
+
+// =====================
+// UPGRADE PRO
+// =====================
+function upgradePro() {
+  const user = JSON.parse(localStorage.getItem("user"));
+  if (!user) return;
+
+  user.plan = "pro";
+  localStorage.setItem("user", JSON.stringify(user));
+  alert("🎉 Congrats! You are now a Pro member. All tools unlocked.");
+  updateToolUI();
+}
+
+// =====================
+// UPDATE TOOL UI
+// =====================
+function updateToolUI() {
+  const user = JSON.parse(localStorage.getItem("user"));
+  if (!user) return;
+
+  const tools = document.querySelectorAll('.tools button');
+
+  tools.forEach(btn => {
+    const tool = btn.getAttribute('data-tool');
+
+    // Example: Free users only get arithmetic, percentage, algebra basic
+    if (user.plan !== "pro") {
+      const lockedTools = ['trigonometry', 'calculus', 'statistics', 'geometry'];
+      if (lockedTools.includes(tool)) {
+        btn.disabled = true;
+        btn.innerText += " 🔒";
+      }
+    }
+  });
+}
+
+// =====================
+// PAGE LOAD
+// =====================
+document.addEventListener("DOMContentLoaded", () => {
+  const user = JSON.parse(localStorage.getItem("user"));
+  if (!user) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  document.getElementById("welcomeMsg").innerText = "Welcome, " + user.name + " 👋";
+
+  updateNavbar();
+  updateToolUI();
+});
+</script>
+
+</body>
+</html>

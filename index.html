@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Helper Tool</title>
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Quick overrides for buttons */
+    .btn { padding: 12px 20px; font-size: 16px; margin: 5px; border-radius: 6px; border: none; cursor: pointer; }
+    .btn-login { background-color: #4caf50; color: white; }
+    .btn-signup { background-color: #2196f3; color: white; }
+    .btn:hover { opacity: 0.9; }
+
+    nav.navbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: #f1f1f1; border-radius: 6px; margin-bottom: 30px; }
+    nav.navbar h2.logo { margin: 0; }
+    nav.navbar #nav-links a { margin-left: 15px; text-decoration: none; font-weight: bold; color: #333; }
+    nav.navbar #nav-links a:hover { color: #000; }
+
+    .landing { text-align: center; padding: 50px; }
+  </style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+  <h2 class="logo">Student Helper Tool</h2>
+  <div id="nav-links"></div>
+</nav>
+
+<!-- ================= HERO SECTION ================= -->
+<section class="landing">
+  <h1>Welcome to Student Helper Tool</h1>
+  <p>Learn, Solve, Practice – All in One Place</p>
+
+  <!-- Guest Buttons -->
+  <div class="buttons" id="guest-buttons">
+    <button class="btn btn-login" onclick="goTo('login.html')">Login</button>
+    <button class="btn btn-signup" onclick="goTo('signup.html')">Signup</button>
+  </div>
+
+  <!-- Logged User Dashboard -->
+  <div class="buttons" id="user-buttons" style="display:none;">
+    <button class="btn" onclick="goTo('math.html')">Basic Math</button>
+    <button class="btn" onclick="goTo('algebra.html')">Algebra</button>
+    <button class="btn" onclick="goTo('geometry.html')">Geometry</button>
+    <button class="btn" onclick="goTo('trigonometry.html')">Trigonometry</button>
+    <button class="btn" onclick="goTo('advanced.html')">Advanced Tools</button>
+  </div>
+</section>
+
+<!-- ================= SCRIPT ================= -->
+<script src="js/auth.js"></script>
+<script>
+  // Safe user parsing
+  function getUserSafe() {
+    try {
+      const user = localStorage.getItem("user");
+      return user ? JSON.parse(user) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  // Navigation helper
+  function goTo(page) {
+    window.location.href = page;
+  }
+
+  // Initialize page
+  function initPage() {
+    try {
+      // Update navbar links if function exists
+      if (typeof updateNavbar === "function") updateNavbar();
+
+      const user = getUserSafe();
+
+      // Toggle guest vs user buttons
+      if (user) {
+        document.getElementById("guest-buttons").style.display = "none";
+        document.getElementById("user-buttons").style.display = "block";
+      } else {
+        document.getElementById("guest-buttons").style.display = "block";
+        document.getElementById("user-buttons").style.display = "none";
+      }
+
+    } catch (error) {
+      console.error("Init Page Error:", error);
+    }
+  }
+
+  // Run after window loads
+  window.onload = initPage;
+</script>
+
+</body>
+</html>
